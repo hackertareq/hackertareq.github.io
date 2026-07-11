@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tareq Aziz — Ethical Hacker &amp; Web App Penetration Tester | VAPT</title>
+<meta name="description" content="Tareq Aziz — Ethical Hacker, Vulnerability Assessment &amp; Web Application Penetration Tester. An interactive terminal portfolio. OWASP Top 10, API security, compliance-aware testing.">
+<link rel="canonical" href="https://tareqaziz.dev/">
+<!-- favicon: inline SVG terminal prompt, no external file needed -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a1128'/%3E%3Ctext x='4' y='23' font-family='monospace' font-size='17' font-weight='bold' fill='%23ff9a00'%3E&gt;_%3C/text%3E%3C/svg%3E">
+<!-- Open Graph (LinkedIn, Facebook, WhatsApp link previews) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tareqaziz.dev/">
+<meta property="og:title" content="Tareq Aziz — Ethical Hacker &amp; Web App Penetration Tester">
+<meta property="og:description" content="Vulnerability Assessment &amp; Web Application Penetration Testing. OWASP Top 10, API security, compliance-aware reporting.">
+<!-- Twitter / X card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Tareq Aziz — Ethical Hacker &amp; Web App Penetration Tester">
+<meta name="twitter:description" content="Vulnerability Assessment &amp; Web Application Penetration Testing. OWASP Top 10, API security.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a1128;
+    --bg-2:#0e1838;
+    --bg-3:#13204a;
+    --line:#22305c;
+    --line-2:#33457e;
+    --amber:#ff9a00;
+    --green:#2cfa1f;
+    --text:#cdd8f3;
+    --text-2:#e3ebff;
+    --dim:#8595c4;
+    --white:#f2f6ff;
+    --crit:#ff4d4d;
+    --amber-d:#e08600;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.75;
+    font-size:14.5px;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+    overflow-x:hidden;
+    background-image:
+      radial-gradient(ellipse at 50% -5%,rgba(255,154,0,.07),transparent 55%),
+      radial-gradient(ellipse at 50% 115%,rgba(44,250,31,.05),transparent 50%);
+  }
+  ::selection{background:var(--amber);color:var(--bg)}
+  a{color:var(--amber);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:5;
+    background:repeating-linear-gradient(0deg,rgba(0,0,0,.10) 0,rgba(0,0,0,.10) 1px,transparent 1px,transparent 3px);
+    opacity:.30;mix-blend-mode:multiply;
+  }
+
+  .screen{max-width:1000px;margin:0 auto;padding:18px 16px 0}
+  .win{
+    background:rgba(8,14,36,.9);
+    border:1px solid var(--line-2);
+    border-radius:10px;
+    box-shadow:0 30px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,154,0,.05);
+    overflow:hidden;
+  }
+  .titlebar{
+    display:flex;align-items:center;gap:8px;
+    padding:11px 14px;background:var(--bg-2);
+    border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;
+  }
+  .tb-dot{width:12px;height:12px;border-radius:50%}
+  .d1{background:#ff5f56}.d2{background:#ffbd2e}.d3{background:#27c93f}
+  .tb-title{flex:1;text-align:center;font-size:12px;color:var(--dim);letter-spacing:.02em}
+  .tb-title b{color:var(--amber)}
+  .tb-stat{font-size:11px;color:var(--green)}
+
+  .term{padding:22px 22px 8px;min-height:60vh}
+  .line{white-space:pre-wrap;word-break:break-word}
+  .prompt{color:var(--green);font-weight:700}
+  .at{color:var(--dim)}
+  .path{color:var(--amber)}
+  .tilde{color:#7e9bff}
+  .cmd-echo{color:var(--white);font-weight:500}
+  .amber{color:var(--amber)}
+  .green{color:var(--green)}
+  .dim{color:var(--dim)}
+  .white{color:var(--white)}
+  .text{color:var(--text)}
+  .crit{color:var(--crit)}
+  .cm{color:var(--dim)}
+
+  .block{margin:6px 0 22px}
+
+  .ascii-wrap{overflow-x:auto;padding:4px 0 2px;-webkit-overflow-scrolling:touch}
+  .ascii{
+    color:var(--amber);
+    font-size:clamp(5.2px,1.55vw,11px);
+    line-height:1.05;white-space:pre;display:inline-block;
+    text-shadow:0 0 10px rgba(255,154,0,.45),0 0 22px rgba(255,154,0,.2);
+  }
+  /* mobile-only text name (desktop keeps the ASCII art above) */
+  .name-text{
+    display:none;
+    color:var(--amber);
+    font-family:'Press Start 2P','JetBrains Mono',ui-monospace,monospace;
+    font-weight:400;line-height:1.1;
+    text-shadow:0 0 12px rgba(255,154,0,.55),0 0 26px rgba(255,154,0,.3);
+  }
+  .subtitle{color:var(--text-2);font-weight:700;font-size:15px;margin-top:12px}
+  .tagline{color:var(--dim);font-size:13.5px}
+
+  .h{color:var(--amber);font-weight:800;letter-spacing:.05em;margin-top:6px;font-size:15px;text-shadow:0 0 12px rgba(255,154,0,.25)}
+  .rule{color:var(--line-2);user-select:none}
+
+  .kv{display:grid;grid-template-columns:150px 1fr;gap:6px 16px;margin:3px 0}
+  .kv .k{color:var(--green);font-weight:500}
+  .kv .v{color:var(--text-2)}
+  @media(max-width:560px){.kv{grid-template-columns:1fr;margin:8px 0}}
+
+  .item{margin:9px 0}
+  .item .lead{color:var(--white);font-weight:700}
+  .item .desc{color:var(--text)}
+  .tag{color:var(--amber)}
+  .bullet{color:var(--green);font-weight:700}
+
+  .sev{display:inline-block;font-weight:700;font-size:11px;letter-spacing:.06em;padding:2px 9px;border-radius:4px;color:var(--bg)}
+  .sev.c{background:var(--crit);color:#fff}
+  .sev.h{background:var(--amber)}
+  .sev.m{background:var(--amber-d);color:#fff}
+  .sev.l{background:var(--green)}
+
+  .codebox{background:#05091c;border:1px solid var(--line);border-radius:6px;padding:13px 15px;margin:9px 0;overflow-x:auto;color:var(--text);font-size:13px;line-height:1.65}
+  .codebox .cm{color:#7384b5}.codebox .fl{color:var(--amber)}.codebox .ok{color:var(--green)}
+
+  .note{border-left:3px solid var(--amber);padding:6px 0 6px 15px;margin:12px 0;color:var(--text)}
+  .note b{color:var(--amber)}
+
+  .mobile-only{display:none}
+  .desktop-only{display:inline}
+
+  /* contact call-to-action box (shown after clear) */
+  .cta-box{
+    margin:14px 0 4px;padding:14px 18px;border-radius:8px;
+    border:1px solid var(--amber);
+    background:linear-gradient(180deg,rgba(255,154,0,.12),rgba(255,154,0,.04));
+    box-shadow:0 0 22px -6px rgba(255,154,0,.4),inset 0 0 30px -18px rgba(255,154,0,.5);
+    color:var(--text-2);font-size:14.5px;line-height:1.6;
+    animation:ctaPulse 2.4s ease-in-out infinite;
+  }
+  .cta-icon{color:var(--amber);font-weight:700}
+  .cta-text{color:var(--white);font-weight:700}
+  .cta-cmd{
+    display:inline-block;background:var(--amber);color:var(--bg);font-weight:700;
+    padding:1px 9px;border-radius:5px;margin:0 2px;letter-spacing:.02em;
+  }
+  .cta-sub{color:var(--dim)}
+  @keyframes ctaPulse{
+    0%,100%{box-shadow:0 0 22px -6px rgba(255,154,0,.4),inset 0 0 30px -18px rgba(255,154,0,.5)}
+    50%{box-shadow:0 0 30px -4px rgba(255,154,0,.6),inset 0 0 30px -16px rgba(255,154,0,.6)}
+  }
+
+  /* ---------- project cards ---------- */
+  .proj{border:1px solid var(--line-2);border-radius:8px;margin:11px 0;background:rgba(13,22,49,.5);overflow:hidden;transition:border-color .2s}
+  .proj:hover{border-color:var(--amber)}
+  .proj.open{border-color:var(--amber)}
+  .proj-head{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;user-select:none;flex-wrap:wrap}
+  .proj-tog{color:var(--amber);font-weight:700;transition:transform .2s;display:inline-block}
+  .proj.open .proj-tog{transform:rotate(90deg)}
+  .ptype{font-size:10.5px;font-weight:700;letter-spacing:.06em;padding:2px 8px;border-radius:4px;flex-shrink:0}
+  .ptype.lab{background:rgba(44,250,31,.15);color:var(--green);border:1px solid rgba(44,250,31,.4)}
+  .ptype.dis{background:rgba(255,77,77,.15);color:var(--crit);border:1px solid rgba(255,77,77,.4)}
+  .ptype.tool{background:rgba(255,154,0,.15);color:var(--amber);border:1px solid rgba(255,154,0,.4)}
+  .proj-title{color:var(--white);font-weight:700;flex:1;min-width:160px}
+  .proj-arrow{color:var(--dim);font-size:11.5px;flex-shrink:0}
+  .proj.open .proj-arrow{color:var(--amber)}
+  .proj-body{max-height:0;overflow:hidden;transition:max-height .3s ease}
+  .proj-inner{padding:2px 16px 16px;border-top:1px solid var(--line)}
+  .proj-link{color:var(--amber);font-weight:500}
+  @media(max-width:560px){.proj-arrow{display:none}.proj-title{min-width:0}}
+
+  .hints{display:flex;flex-wrap:wrap;gap:9px;margin:6px 0 4px}
+  .chip{
+    cursor:pointer;font-size:13px;color:var(--amber);font-weight:500;
+    background:rgba(255,154,0,.09);border:1px solid var(--line-2);
+    padding:6px 12px;border-radius:6px;transition:all .15s;user-select:none;
+  }
+  .chip:hover{background:var(--amber);color:var(--bg);border-color:var(--amber);text-decoration:none}
+  .chip .s{color:var(--green)}
+  .chip:hover .s{color:var(--bg)}
+
+  .inputline{display:flex;align-items:center;padding:8px 22px 24px;flex-wrap:wrap}
+  .inputline .ps{color:var(--green);white-space:nowrap;font-weight:700}
+  .inputline .ps .at{color:var(--dim);font-weight:400}
+  .inputline .ps .path{color:var(--amber)}
+  #cmd{
+    flex:1;min-width:120px;background:transparent;border:none;outline:none;
+    color:var(--white);font-family:inherit;font-size:14.5px;caret-color:var(--green);padding-left:8px;font-weight:500;
+  }
+
+  .cmdtable{margin:4px 0}
+  .cmdtable .row{display:grid;grid-template-columns:130px 1fr;gap:10px;margin:4px 0}
+  .cmdtable .c{color:var(--green);font-weight:500}
+  .cmdtable .d{color:var(--text)}
+  @media(max-width:560px){.cmdtable .row{grid-template-columns:110px 1fr}}
+
+  /* blinking caret shown while a command types itself */
+  .type-caret{display:inline-block;width:9px;height:16px;background:var(--green);vertical-align:-3px;margin-left:2px;animation:blink 1s steps(2) infinite;box-shadow:0 0 8px rgba(44,250,31,.6)}
+  @keyframes blink{50%{opacity:0}}
+
+  /* each output line starts hidden, then lights up (terminal print) */
+  .pl{opacity:0;transform:translateY(6px);transition:opacity .22s ease,transform .22s ease}
+  .pl.lit{opacity:1;transform:none}
+
+  /* brief highlight flash when re-running an already-loaded command */
+  .recall{animation:recallFlash 1.1s ease-out}
+  @keyframes recallFlash{
+    0%{background:rgba(255,154,0,.16);box-shadow:-14px 0 0 rgba(255,154,0,.16),14px 0 0 rgba(255,154,0,.16)}
+    100%{background:transparent;box-shadow:none}
+  }
+
+  .feed-slot{scroll-margin-top:80px}
+  .feed-sentinel{text-align:center;color:var(--dim);font-size:12.5px;padding:18px 0 26px;animation:bob 1.8s ease-in-out infinite;transition:opacity .4s;user-select:none}
+  .feed-sentinel .a{color:var(--amber)}
+
+  .scrollcue{text-align:center;color:var(--dim);font-size:12.5px;padding:10px 0 4px;animation:bob 1.8s ease-in-out infinite;transition:opacity .4s}
+  .scrollcue .a{color:var(--amber)}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+
+  footer{padding:16px 20px 30px;color:var(--dim);font-size:11.5px;text-align:center}
+  footer a{color:var(--amber)}
+
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-track{background:var(--bg)}
+  ::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:6px}
+  ::-webkit-scrollbar-thumb:hover{background:var(--amber)}
+
+  /* ============ MOBILE OPTIMIZATION ============ */
+  @media (max-width:640px){
+    body{font-size:13.5px;line-height:1.7}
+    .screen{padding:8px 8px 0}
+    .win{border-radius:9px}
+    .titlebar{padding:9px 11px;gap:6px}
+    .tb-dot{width:10px;height:10px}
+    .tb-title{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .tb-stat{font-size:10px}
+    .term{padding:15px 13px 6px;min-height:auto}
+
+    /* MOBILE: hide the ASCII art, show "Tareq Aziz" as large bold amber text */
+    .ascii-wrap{display:none}
+    .name-text{display:block;font-size:clamp(15px,7.6vw,30px);margin:6px 0 10px;white-space:nowrap;overflow:hidden}
+
+    .subtitle{font-size:13.5px;margin-top:10px}
+    .tagline{font-size:12px}
+    .rule{font-size:10px;overflow:hidden;white-space:nowrap;display:block}
+    .h{font-size:13.5px}
+
+    /* key-value rows stack vertically with a tighter rhythm */
+    .kv{grid-template-columns:1fr;gap:1px;margin:7px 0}
+    .kv .k{font-size:11.5px}
+    .kv .v{font-size:13.5px}
+
+    /* command chips: bigger tap targets, comfortable spacing */
+    .hints{gap:7px;margin:10px 0 4px}
+    .chip{font-size:13px;padding:8px 13px;border-radius:7px}
+
+    /* findings & code: smaller, horizontally scrollable, never overflow */
+    .codebox{font-size:11px;padding:11px 12px;line-height:1.6}
+    .sev{font-size:10px;padding:2px 7px}
+    .f-title,.proj-title{font-size:14px}
+
+    /* project cards */
+    .proj-head{padding:11px 12px;gap:8px}
+    .proj-inner{padding:2px 13px 14px}
+    .ptype{font-size:10px;padding:2px 7px}
+
+    /* command table (help) */
+    .cmdtable .row{grid-template-columns:96px 1fr;gap:8px}
+    .cmdtable .c{font-size:12.5px}
+    .cmdtable .d{font-size:12.5px}
+
+    /* CTA box */
+    .cta-box{padding:12px 14px;font-size:13px}
+
+    /* TYPING DISABLED ON MOBILE — visitors tap the command chips instead */
+    .inputline{display:none}
+    .desktop-only{display:none}
+    .mobile-only{display:inline}
+
+    /* notes & sentinels */
+    .note{font-size:12.5px;padding:6px 0 6px 12px}
+    .feed-sentinel,.scrollcue{font-size:12px;padding:14px 0 20px}
+
+    /* tame the scanline/glow cost on mobile GPUs */
+    body::after{opacity:.2}
+  }
+
+  /* very small phones */
+  @media (max-width:380px){
+    .term{padding:13px 11px 6px}
+    .ascii{font-size:1.8vw}
+    .chip{padding:7px 11px;font-size:12.5px}
+    .subtitle{font-size:12.5px}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .scrollcue,.feed-sentinel,.type-caret,.cta-box,.recall{animation:none}
+    .pl{opacity:1;transform:none}
+    *{transition:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="screen">
+  <div class="win">
+    <div class="titlebar">
+      <span class="tb-dot d1"></span><span class="tb-dot d2"></span><span class="tb-dot d3"></span>
+      <span class="tb-title"><b>tareqaziz</b>: ~/portfolio — zsh — 100×42</span>
+      <span class="tb-stat">● secure</span>
+    </div>
+    <div class="term" id="term"></div>
+    <div class="inputline" id="inputline">
+      <span class="ps"><span class="prompt">tareq@aziz</span><span class="at">:</span><span class="tilde">~</span><span class="path">/portfolio</span><span class="at">$</span></span>
+      <input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="terminal command input" />
+    </div>
+  </div>
+  <footer>
+    tareqaziz<span class="amber">@</span>ethical-hacker &nbsp;·&nbsp; an interactive terminal portfolio &nbsp;·&nbsp; type <span class="amber">help</span> &nbsp;·&nbsp; © 2026
+  </footer>
+</div>
+
+<script>
+const TERM=document.getElementById('term');
+const INPUT=document.getElementById('cmd');
+let history=[],hi=-1,busy=false;
+const PS=`<span class="prompt">tareq@aziz</span><span class="at">:</span><span class="tilde">~</span><span class="path">/portfolio</span><span class="at">$</span> `;
+
+const ASCII=
+` ████████╗ █████╗ ██████╗ ███████╗ ██████╗      █████╗ ███████╗██╗███████╗
+ ╚══██╔══╝██╔══██╗██╔══██╗██╔════╝██╔═══██╗    ██╔══██╗╚══███╔╝██║╚══███╔╝
+    ██║   ███████║██████╔╝█████╗  ██║   ██║    ███████║  ███╔╝ ██║  ███╔╝
+    ██║   ██╔══██║██╔══██╗██╔══╝  ██║▄▄ ██║    ██╔══██║ ███╔╝  ██║ ███╔╝
+    ██║   ██║  ██║██║  ██║███████╗╚██████╔╝    ██║  ██║███████╗██║███████╗
+    ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝ ╚══▀▀═╝     ╚═╝  ╚═╝╚══════╝╚═╝╚══════╝`;
+
+const HINTS=['whoami','services','projects','certifications','tools','contact','resume','help','clear'];
+function hintsBar(){return `<div class="hints">`+HINTS.map(c=>`<span class="chip" data-cmd="${c}"><span class="s">$</span> ${c}</span>`).join('')+`</div>`;}
+
+const BODY={
+  whoami:`<div class="h">// IDENTITY</div>
+<div class="kv"><span class="k">user</span><span class="v">Tareq Aziz</span></div>
+<div class="kv"><span class="k">role</span><span class="v">Ethical Hacker / vulnerability Assessment & Web Application Penetration Tester</span></div>
+<div class="kv"><span class="k">focus</span><span class="v">OWASP Top 10 · API security · authorization &amp; business-logic flaws</span></div>
+<div class="kv"><span class="k">edge</span><span class="v">HealthTech &amp; compliance-aware testing</span></div>
+<div class="kv"><span class="k">location</span><span class="v">Bangladesh · available remote, global</span></div>
+<div class="kv"><span class="k">rules</span><span class="v"><span class="green">scoped · authorized · logged · confidential</span></span></div>
+<div style="margin-top:12px" class="dim"># I break into web apps the way an adversary would — then hand you the</div>
+<div class="dim"># map, the proof, and the fix. Manual, evidence-driven offensive security.</div>
+<div class="h" style="margin-top:20px">// ABOUT — the pharmacist who reads systems like prescriptions</div>
+<div class="text">I came to offensive security from pharmaceutical regulatory affairs — four years at Square Pharmaceuticals, where the whole job was finding what's wrong with a document before a regulator does. Same instinct security rewards: the methodical hunt for the one overlooked path, then a write-up so clear the fix is obvious. Most pentest reports are unreadable. Mine read like audit documentation.</div>
+<div class="h" style="margin-top:18px">// TIMELINE</div>
+<div class="kv"><span class="k">2026 — now</span><span class="v">Ethical Hacker / Web App Pentester · AppSec · VAPT</span></div>
+<div class="kv"><span class="k">2023 — now</span><span class="v">Hospital Pharmacist · DGHS</span></div>
+<div class="kv"><span class="k">2019 — 2023</span><span class="v">Regulatory Associate · Square Pharmaceuticals PLC</span></div>
+<div class="kv"><span class="k">foundations</span><span class="v">Bachelor of Pharmacy · Google Cybersecurity Certificate · AWCP (Arena Web Certified Professional) · self-taught web dev</span></div>
+<div class="note">Motivation isn't abstract — watching the Bangladesh Bank heist move real money through overlooked gaps made the stakes concrete. I'd rather find those gaps first, on the right side of the contract.</div>`,
+
+  services:`<div class="h">// SERVICES — what I test</div>
+<div class="dim">Every engagement ships a written report, working PoC, CVSS scoring, and prioritized fixes. No false-positive dumps.</div>
+<div class="item"><span class="bullet">▸</span> <span class="lead">Web App Penetration Testing</span> <span class="desc">— black/grey/white-box vs OWASP Top 10 + chained logic bugs.</span> <span class="tag">[IDOR · XSS · SQLi · authz bypass]</span></div>
+<div class="item"><span class="bullet">▸</span> <span class="lead">API Security Testing</span> <span class="desc">— REST &amp; GraphQL vs OWASP API Top 10.</span> <span class="tag">[BOLA · JWT · mass-assignment]</span></div>
+<div class="item"><span class="bullet">▸</span> <span class="lead">Vulnerability Assessment (VAPT)</span> <span class="desc">— automated coverage + manual verification.</span> <span class="tag">[verified · CVSS · retest]</span></div>
+<div class="item"><span class="bullet">▸</span> <span class="lead">Security Reporting &amp; Remediation</span> <span class="desc">— exec summary + engineer-ready, audit-grade detail.</span></div>
+<div class="item"><span class="bullet">▸</span> <span class="lead">HealthTech / Compliance-Aware Testing</span> <span class="desc">— PII/PHI exposure paths, record access control.</span></div>
+<div class="item"><span class="bullet">▸</span> <span class="lead">Pre-Launch Security Reviews</span> <span class="desc">— scoped, fast, founder-friendly. Deploy with confidence.</span></div>
+<div class="h" style="margin-top:20px">// SAMPLE FINDINGS — sanitized, from authorized labs</div>
+<div class="dim"># HTB · TryHackMe · PortSwigger Academy. The exact format clients receive.</div>
+<div style="margin-top:16px"><span class="sev h">HIGH</span> <span class="white">VULN-001 · IDOR in user API</span> <span class="dim">· CVSS 8.1</span></div>
+<div class="codebox"><span class="cm"># authenticated as user 1042, requesting another record</span>
+GET /api/v2/users/<span class="fl">1043</span>/profile HTTP/1.1
+Authorization: Bearer eyJhbGci...
+<span class="cm"># server returns victim's full PII</span>
+HTTP/1.1 <span class="ok">200 OK</span>  { "id":1043, "email":"victim@...", "phone":"+8801..." }</div>
+<div class="dim"><span class="amber">fix:</span> enforce object-level authz server-side; never trust the client-supplied ID.</div>
+<div style="margin-top:18px"><span class="sev c">CRITICAL</span> <span class="white">VULN-002 · Auth bypass via missing role check</span> <span class="dim">· CVSS 9.3</span></div>
+<div class="codebox"><span class="cm"># standard user hitting an admin route directly</span>
+POST /admin/users/delete HTTP/1.1
+Cookie: session=&lt;standard-user&gt;   { "target_id": 7 }
+HTTP/1.1 <span class="ok">200 OK</span>  <span class="cm"># executed — no role gate</span></div>
+<div class="dim"><span class="amber">fix:</span> server-side authz middleware on every privileged route; default-deny.</div>
+<div style="margin-top:18px"><span class="sev m">MEDIUM</span> <span class="white">VULN-003 · Stored XSS in display name</span> <span class="dim">· CVSS 6.4</span></div>
+<div class="codebox"><span class="cm"># payload saved as display name, fires for any viewer</span>
+display_name = <span class="fl">&lt;img src=x onerror=alert(document.domain)&gt;</span></div>
+<div class="dim"><span class="amber">fix:</span> context-aware output encoding + input validation + strict CSP.</div>
+<div style="margin-top:18px"><span class="sev l">LOW</span> <span class="white">VULN-004 · Missing security headers</span> <span class="dim">· CVSS 3.7</span></div>
+<div class="dim">Missing: Content-Security-Policy, X-Frame-Options, Strict-Transport-Security.</div>
+<div class="dim"><span class="amber">fix:</span> set at proxy/framework layer; validate post-deploy.</div>
+<div class="note"><b>[ethics]</b> All findings come from authorized, intentionally vulnerable labs. I attack only what I'm contracted and authorized to attack — never a system without written scope and consent.</div>`,
+
+
+  tools:`<div class="h">// TOOLS</div>
+<div class="kv"><span class="k">proxy/web</span><span class="v">Burp Suite · OWASP ZAP · ffuf · gobuster</span></div>
+<div class="kv"><span class="k">recon/net</span><span class="v">Nmap · Wireshark · Sublist3r · theHarvester</span></div>
+<div class="kv"><span class="k">exploit</span><span class="v">Metasploit · sqlmap · Hydra · Kali Linux</span></div>
+<div class="kv"><span class="k">script/report</span><span class="v">Python · Bash · CVSS v3.1 · Markdown/PDF</span></div>
+<div class="h" style="margin-top:20px">// METHODOLOGY</div>
+<div class="item"><span class="amber">01</span> <span class="lead">Scope &amp; RoE</span> <span class="desc">— written authorization before a single packet.</span></div>
+<div class="item"><span class="amber">02</span> <span class="lead">Reconnaissance</span> <span class="desc">— map endpoints, params, roles, trust boundaries.</span></div>
+<div class="item"><span class="amber">03</span> <span class="lead">Manual exploitation</span> <span class="desc">— the logic bugs scanners miss.</span></div>
+<div class="item"><span class="amber">04</span> <span class="lead">Proof of concept</span> <span class="desc">— reproducible evidence, no inflated findings.</span></div>
+<div class="item"><span class="amber">05</span> <span class="lead">Report &amp; remediate</span> <span class="desc">— severity-scored, engineer-ready.</span></div>
+<div class="item"><span class="amber">06</span> <span class="lead">Retest</span> <span class="desc">— verify the fix actually holds.</span></div>`,
+
+
+  certifications:`<div class="h">// CERTIFICATION TRACK</div>
+<div class="kv"><span class="k"><span class="green">[done]</span></span><span class="v">Cyber Security &amp; Ethical Hacking — AWCP Certified (Arena Web Security)</span></div>
+<div class="kv"><span class="k"><span class="green">[done]</span></span><span class="v">Google Cybersecurity — Professional Certificate</span></div>
+<div class="kv"><span class="k"><span class="dim">[next]</span></span><span class="v">eJPT — Junior Penetration Tester</span></div>
+<div class="kv"><span class="k"><span class="dim">[target]</span></span><span class="v">OSCP / PNPT — Offensive Security</span></div>
+<div class="h" style="margin-top:16px">// OTHER CREDENTIALS</div>
+<div class="kv"><span class="k"><span class="green">[done]</span></span><span class="v">Code in Place — Stanford University (Apr 20 – May 29, 2026)</span></div>
+<div class="kv"><span class="k"><span class="green">[done]</span></span><span class="v">Professional Certificate in Business Analytics</span></div>
+<div class="kv"><span class="k"><span class="green">[done]</span></span><span class="v">Data Analysis with Excel Power Tools</span></div>
+<div class="kv"><span class="k"><span class="green">[done]</span></span><span class="v">Excel Fundamentals</span></div>
+<div class="dim" style="margin-top:10px"># progress: [<span class="green">██████████████</span>░░] 87% · continuously training on HTB · THM · PortSwigger</div>
+<div style="margin-top:12px"><a href="https://drive.google.com/drive/folders/1IlqdWOqcjhOBZpmutyM_BmuhqP4sFKqB?usp=sharing" target="_blank" rel="noopener" class="amber">▸ view certificates →</a></div>`,
+
+  projects:`<div class="h">// PROJECTS — selected work</div>
+<div class="dim"># click any project to expand the details · external links open in a new tab</div>
+
+<div class="proj" data-proj="p1">
+  <div class="proj-head"><span class="proj-tog">▸</span> <span class="ptype lab">LAB</span> <span class="proj-title">HTB · "Cap" — IDOR to root via packet capture</span> <span class="proj-arrow">expand ↴</span></div>
+  <div class="proj-body"><div class="proj-inner">
+    <div class="kv"><span class="k">platform</span><span class="v">Hack The Box · Linux · Easy</span></div>
+    <div class="kv"><span class="k">skills</span><span class="v">IDOR · pcap analysis · privilege escalation</span></div>
+    <div class="text" style="margin-top:8px">Found a sequential ID in the capture-download URL, swapped it to grab another user's pcap, recovered plaintext FTP creds from the traffic, then escalated to root via a Linux capability on the Python binary. Full write-up covers recon, the IDOR, credential extraction, and the privesc chain.</div>
+    <div style="margin-top:10px"><a href="https://www.linkedin.com/posts/hackertareq_cybersecurity-webappsecurity-xss-share-7477719015403065344-qM29/?utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAAGqVEz4BODexmV_OvCG2w8Ovl1co3Qnt14g" target="_blank" rel="noopener" class="proj-link">read full write-up →</a></div>
+  </div></div>
+</div>
+
+<div class="proj" data-proj="p2">
+  <div class="proj-head"><span class="proj-tog">▸</span> <span class="ptype dis">DISCLOSURE</span> <span class="proj-title">Stored XSS in a SaaS dashboard (responsibly disclosed)</span> <span class="proj-arrow">expand ↴</span></div>
+  <div class="proj-body"><div class="proj-inner">
+    <div class="kv"><span class="k">type</span><span class="v">Responsible disclosure · fixed &amp; acknowledged</span></div>
+    <div class="kv"><span class="k">impact</span><span class="v">Session theft via unsanitized profile field</span></div>
+    <div class="text" style="margin-top:8px">Identified a stored XSS in a user-controlled field that rendered unescaped in an admin view. Reported through the vendor's disclosure channel with a PoC and remediation steps; patched within the SLA. Names withheld per disclosure terms.</div>
+    <div style="margin-top:10px"><a href="https://drive.google.com/drive/folders/1ADNW7hrhB4LEHBdzZBdxvQaekeXqWzw6?usp=sharing" target="_blank" rel="noopener" class="proj-link">view sanitized report →</a></div>
+  </div></div>
+</div>
+
+<div class="proj" data-proj="p4">
+  <div class="proj-head"><span class="proj-tog">▸</span> <span class="ptype tool">TOOL</span> <span class="proj-title">vuln-scanner — web vulnerability scanner (OWASP Top 10)</span> <span class="proj-arrow">expand ↴</span></div>
+  <div class="proj-body"><div class="proj-inner">
+    <div class="kv"><span class="k">stack</span><span class="v">Python · requests · OWASP A03/A05</span></div>
+    <div class="kv"><span class="k">what</span><span class="v">Detects SQLi, reflected XSS &amp; security misconfigurations</span></div>
+    <div class="text" style="margin-top:8px">A scanner that probes a target's parameters for SQL injection and reflected XSS, and inspects response headers for misconfigurations — each finding tagged with its OWASP category and severity. Built with a hard authorization gate that refuses any target outside localhost, the local LAN, or approved practice sites, so scope is enforced by design.</div>
+    <div style="margin-top:10px"><a href="https://github.com/hackertareq/vuln-scanner" target="_blank" rel="noopener" class="proj-link">view on GitHub →</a></div>
+  </div></div>
+</div>
+
+<div class="proj" data-proj="p5">
+  <div class="proj-head"><span class="proj-tog">▸</span> <span class="ptype tool">TOOL</span> <span class="proj-title">phishing-detector — ML phishing URL classifier</span> <span class="proj-arrow">expand ↴</span></div>
+  <div class="proj-body"><div class="proj-inner">
+    <div class="kv"><span class="k">stack</span><span class="v">Python · scikit-learn · Random Forest</span></div>
+    <div class="kv"><span class="k">what</span><span class="v">Flags phishing URLs with a confidence score &amp; reasons</span></div>
+    <div class="text" style="margin-top:8px">A machine-learning classifier that turns a URL into numeric features — length, entropy of structure, suspicious keywords, TLD, the &quot;@&quot; trick — and predicts phishing vs. legitimate with a confidence score and the red flags behind it. Trained and evaluated honestly, with a clear-eyed note on synthetic-data limits.</div>
+    <div style="margin-top:10px"><a href="https://github.com/hackertareq/phishing-detector" target="_blank" rel="noopener" class="proj-link">view on GitHub →</a></div>
+  </div></div>
+</div>
+
+<div class="proj" data-proj="p6">
+  <div class="proj-head"><span class="proj-tog">▸</span> <span class="ptype tool">TOOL</span> <span class="proj-title">zero-trust-engine — policy decision engine</span> <span class="proj-arrow">expand ↴</span></div>
+  <div class="proj-body"><div class="proj-inner">
+    <div class="kv"><span class="k">stack</span><span class="v">Python · risk-scoring · policy rules</span></div>
+    <div class="kv"><span class="k">what</span><span class="v">Allow / MFA-challenge / deny per request, with reasons</span></div>
+    <div class="text" style="margin-top:8px">A &quot;never trust, always verify&quot; engine that scores every access request on identity, device, location and behavior, then returns ALLOW, MFA-CHALLENGE, or DENY with a full audit trail. Models the hard overrides real systems use — impossible travel is denied even with valid MFA, and sensitive resources force step-up regardless of score.</div>
+    <div style="margin-top:10px"><a href="https://github.com/hackertareq/zero-trust-engine" target="_blank" rel="noopener" class="proj-link">view on GitHub →</a></div>
+  </div></div>
+</div>
+
+<div class="proj" data-proj="p7">
+  <div class="proj-head"><span class="proj-tog">▸</span> <span class="ptype tool">TOOL</span> <span class="proj-title">ids — log-based intrusion detection system</span> <span class="proj-arrow">expand ↴</span></div>
+  <div class="proj-body"><div class="proj-inner">
+    <div class="kv"><span class="k">stack</span><span class="v">Python · detection rules · SOC triage</span></div>
+    <div class="kv"><span class="k">what</span><span class="v">Turns connection logs into severity-rated alerts</span></div>
+    <div class="text" style="margin-top:8px">A blue-team tool that ingests connection logs and applies detection rules — port scans, brute-force, connection floods, suspicious ports, known-bad IPs — producing prioritized, evidence-backed alerts the way a SOC analyst triages them in a SIEM. Correlates multiple signals onto a single threat actor.</div>
+    <div style="margin-top:10px"><a href="https://github.com/hackertareq/ids" target="_blank" rel="noopener" class="proj-link">view on GitHub →</a></div>
+  </div></div>
+</div>
+
+<div class="h" style="margin-top:22px">// SAMPLE REPORT — see how I document an engagement</div>
+<div class="dim">Reporting is half the job — and it's my edge, shaped by years of regulatory documentation. Below is a sanitized sample so you can see the format a client receives.</div>
+<div class="kv"><span class="k">format</span><span class="v">Executive summary + technical detail + remediation</span></div>
+<div class="kv"><span class="k">includes</span><span class="v">CVSS scoring · reproducible PoC · prioritized fixes · retest notes</span></div>
+<div class="kv"><span class="k">audience</span><span class="v">Readable for both leadership and engineers</span></div>
+<div style="margin-top:14px"><a href="https://drive.google.com/drive/folders/1ADNW7hrhB4LEHBdzZBdxvQaekeXqWzw6?usp=drive_link" target="_blank" rel="noopener" class="amber">▸ view sample pentest report (PDF) →</a></div>
+<div class="note"><b>[note]</b> Sanitized and from authorized testing only. Real engagement reports are confidential.</div>`,
+
+  contact:`<div class="h">// CONTACT</div>
+<div class="dim">Available for web &amp; API penetration testing, VAPT, and pre-launch reviews.</div>
+<div class="kv"><span class="k">email</span><span class="v"><a href="mailto:tar-eq@outlook.com">tar-eq@outlook.com</a></span></div>
+<div class="kv"><span class="k">linkedin</span><span class="v"><a href="https://www.linkedin.com/in/hackertareq" target="_blank" rel="noopener">linkedin.com/in/hackertareq</a></span></div>
+<div class="kv"><span class="k">github</span><span class="v"><a href="https://github.com/hackertareq" target="_blank" rel="noopener">github.com/hackertareq</a></span></div>
+<div class="kv"><span class="k">whatsapp</span><span class="v"><a href="https://wa.me/qr/NHNZZ6X2EDZEH1" target="_blank" rel="noopener">message on WhatsApp</a></span></div>
+<div class="kv"><span class="k">status</span><span class="v"><span class="green">● open to work · open to engagements</span></span></div>`,
+
+  resume:`<div class="h">// RESUME — career snapshot</div>
+<div class="kv"><span class="k">name</span><span class="v">Tareq Aziz</span></div>
+<div class="kv"><span class="k">target</span><span class="v">Web Application Penetration Tester / Ethical Hacker</span></div>
+<div class="kv"><span class="k">summary</span><span class="v">Offensive-security practitioner with a regulatory/pharma background — pairing hands-on web &amp; API testing with audit-grade reporting.</span></div>
+<div class="h" style="margin-top:16px">// EXPERIENCE</div>
+<div class="kv"><span class="k">2026 — now</span><span class="v">Ethical Hacker / Web App Pentester · AppSec · VAPT</span></div>
+<div class="kv"><span class="k">2023 — now</span><span class="v">Hospital Pharmacist · DGHS</span></div>
+<div class="kv"><span class="k">2019 — 2023</span><span class="v">Regulatory Associate · Square Pharmaceuticals PLC</span></div>
+<div class="h" style="margin-top:16px">// EDUCATION &amp; CERTS</div>
+<div class="kv"><span class="k">education</span><span class="v">GED (High School Equivalency Credential) · Bachelor of Pharmacy</span></div>
+<div class="kv"><span class="k">certs</span><span class="v">Google Cybersecurity · Arena Web Security (active) · eJPT (next)</span></div>
+<div class="kv"><span class="k">skills</span><span class="v">Burp Suite · OWASP Top 10 · API security · Python · CVSS · report writing</span></div>
+<div style="margin-top:14px"><a href="https://drive.google.com/file/d/1b-SE6KZFethBqA2hV9XpaqznYyaCLHb_/view?usp=sharing" target="_blank" rel="noopener" class="amber">▸ download full resume (PDF) →</a></div>`,
+
+};
+
+const CMDS={
+  banner:(withContact)=>`<div class="block">
+<div class="ascii-wrap"><div class="ascii">${ASCII}</div></div>
+<div class="name-text">TAREQ AZIZ</div>
+<div class="subtitle">Ethical Hacker // vulnerability Assessment &amp; Web Application Penetration Tester</div>
+<div class="tagline">Attacker mindset. Auditor's report. Authorized, scoped, confidential — always.</div>
+<div class="rule" style="margin-top:14px;border-bottom:1px solid var(--line-2);height:0;overflow:hidden"></div>
+<div style="margin-top:10px" class="text">Welcome. This portfolio is a terminal. <span class="desktop-only">Type a command, tap one below, or just scroll down.</span><span class="mobile-only">Tap a command below, or just scroll down.</span></div>
+<div class="dim"><span class="desktop-only">Start with <span class="amber">whoami</span> or <span class="amber">help</span>.</span><span class="mobile-only">Start by tapping <span class="amber">whoami</span> or <span class="amber">help</span>.</span></div>
+${withContact?`<div class="cta-box"><span class="cta-icon">▸</span> <span class="cta-text">Looking for a penetration tester?</span> Run <span class="cta-cmd">contact</span> <span class="cta-sub">— let's find your security gaps before someone else does.</span></div>`:``}
+${hintsBar()}
+</div>`,
+  help:()=>`<div class="block">
+<div class="h">AVAILABLE COMMANDS</div>
+<div class="cmdtable">
+  <div class="row"><span class="c">whoami</span><span class="d">Who I am, background &amp; timeline</span></div>
+  <div class="row"><span class="c">services</span><span class="d">What I test + sample findings</span></div>
+  <div class="row"><span class="c">projects</span><span class="d">Selected work + sample report</span></div>
+  <div class="row"><span class="c">certifications</span><span class="d">Certification track</span></div>
+  <div class="row"><span class="c">tools</span><span class="d">Tools and engagement methodology</span></div>
+  <div class="row"><span class="c">contact</span><span class="d">How to reach me / request a test</span></div>
+  <div class="row"><span class="c">resume</span><span class="d">Career snapshot + downloadable CV</span></div>
+  <div class="row"><span class="c">clear</span><span class="d">Clear the screen</span></div>
+  <div class="row"><span class="c">help</span><span class="d">Show this list</span></div>
+</div>
+<div class="note">Tip: <b>↑/↓</b> for history, <b>Tab</b> to autocomplete, or just <b>scroll down</b> to read everything in order.</div>
+${hintsBar()}
+</div>`,
+  whoami:()=>`<div class="block">${BODY.whoami}${hintsBar()}</div>`,
+  services:()=>`<div class="block">${BODY.services}${hintsBar()}</div>`,
+  tools:()=>`<div class="block">${BODY.tools}${hintsBar()}</div>`,
+  certifications:()=>`<div class="block">${BODY.certifications}${hintsBar()}</div>`,
+  contact:()=>`<div class="block">${BODY.contact}${hintsBar()}</div>`,
+  resume:()=>`<div class="block">${BODY.resume}${hintsBar()}</div>`,
+  projects:()=>`<div class="block">${BODY.projects}${hintsBar()}</div>`,
+  sudo:()=>`<div class="block"><div class="crit">tareq is not in the sudoers file. This incident will be reported. 😏</div></div>`,
+  ls:()=>`<div class="block dim">whoami  services  projects  certifications  tools  contact  resume  &nbsp;<span class="green">(type any to open)</span></div>`,
+  exit:()=>`<div class="block dim">nice try — you can't escape that easily. type <span class="amber">help</span>.</div>`,
+};
+CMDS.man=CMDS.help;CMDS.dir=CMDS.ls;CMDS.skills=CMDS.tools;CMDS.cv=CMDS.resume;
+
+function append(html){const d=document.createElement('div');d.innerHTML=html;TERM.appendChild(d);bindChips(d);return d;}
+function echoCmd(t){return append(`<div class="line">${PS}<span class="cmd-echo">${escapeHtml(t)}</span></div>`);}
+function escapeHtml(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+function reduced(){return window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;}
+function nearBottom(){return (window.innerHeight+window.scrollY)>=document.body.scrollHeight-160;}
+function follow(force){ if(suppressFollow)return; if(force||nearBottom()) window.scrollTo({top:document.body.scrollHeight,behavior:'auto'}); }
+let suppressFollow=false;
+/* scroll so a given element's top sits at the top of the viewport, then stop */
+function anchorTop(el){
+  if(!el||!el.getBoundingClientRect)return;
+  const TITLEBAR=window.innerWidth<=640?44:70; // shorter sticky titlebar on mobile
+  const y=window.scrollY+el.getBoundingClientRect().top-TITLEBAR;
+  window.scrollTo({top:Math.max(0,y),behavior:'smooth'});
+}
+
+/* type a command after the prompt, char by char, then print its output line by line */
+function typeCommand(text,done){
+  busy=true;
+  const lineEl=append(`<div class="line">${PS}<span class="cmd-echo" id="typing"></span><span class="type-caret"></span></div>`);
+  const span=lineEl.querySelector('#typing');
+  const caret=lineEl.querySelector('.type-caret');
+  const chars=text.split('');let i=0;
+  const speed=reduced()?0:42;
+  function tick(){
+    if(i<chars.length){
+      span.textContent+=chars[i++];
+      follow(true);
+      setTimeout(tick,speed+Math.random()*30);
+    }else{
+      span.removeAttribute('id');
+      if(caret)caret.remove();
+      done&&done(lineEl);
+    }
+  }
+  if(speed===0){span.textContent=text;span.removeAttribute('id');if(caret)caret.remove();done&&done(lineEl);}
+  else tick();
+}
+
+/* render an output html string, revealing its top-level lines one at a time.
+   anchorEl = the prompt/command line to pin to the top of the viewport when done. */
+function printOutput(html,opts){
+  opts=opts||{};
+  const host=document.createElement('div');
+  if(opts.cls)host.className=opts.cls;
+  TERM.appendChild(host);
+  const tmp=document.createElement('div');tmp.innerHTML=html;
+  const block=tmp.firstElementChild||tmp;
+  const target=document.createElement('div');
+  target.className=block.className;
+  host.appendChild(target);
+  const kids=Array.from(block.children);
+  let k=0;
+  const step=reduced()?0:34;
+  function next(){
+    if(k<kids.length){
+      const node=kids[k++];
+      node.classList.add('pl');
+      target.appendChild(node);
+      bindChips(node);
+      requestAnimationFrame(()=>node.classList.add('lit'));
+      follow();                                   // keep newest line visible WHILE printing
+      if(step===0){next();}
+      else setTimeout(next,step+(node.querySelector&&node.querySelector('.codebox')?60:0));
+    }else{
+      busy=false;
+      bindChips(host);
+      // printing done → pin the start of THIS command to the top, then leave it to the user
+      if(opts.anchorEl) setTimeout(()=>anchorTop(opts.anchorEl),60);
+      if(opts.then)opts.then();
+      if(!isMobile())INPUT.focus({preventScroll:true});
+    }
+  }
+  next();
+  return host;
+}
+
+function run(raw,opts){
+  opts=opts||{};
+  const text=raw.trim();
+  if(text===''){echoCmd('');follow(true);busy=false;return;}
+  const cmd0=text.toLowerCase().split(' ')[0];
+
+  // user took control → stop the first-load auto-feed
+  if(feedBuilt&&feedPos<FEED_ORDER.length) resetFeed();
+
+  // if this command's output is ALREADY on the page, just scroll to it (top at top) — don't reprint.
+  // (clear/cls always run; unknown commands always run)
+  if(cmd0!=='clear'&&cmd0!=='cls'&&CMDS[cmd0]){
+    const existing=TERM.querySelector(`[data-section="${cmd0}"]`);
+    if(existing){ anchorTop(existing); if(!isMobile())INPUT.focus({preventScroll:true}); return; }
+  }
+
+  history.unshift(text);hi=-1;
+  const exec=(anchorEl)=>{
+    const cmd=text.toLowerCase().split(' ')[0];
+    if(cmd==='clear'||cmd==='cls'){TERM.innerHTML='';busy=false;resetFeed();append(CMDS.banner(true));window.scrollTo({top:0,behavior:'smooth'});INPUT.focus();return;}
+    const fn=CMDS[cmd];
+    if(fn&&anchorEl&&anchorEl.setAttribute) anchorEl.setAttribute('data-section',cmd); // mark section start for re-visits
+    const out=fn?fn():`<div class="block"><span class="crit">command not found: ${escapeHtml(cmd)}</span> <span class="dim">— type</span> <span class="amber">help</span> <span class="dim">for commands.</span></div>`;
+    printOutput(out,{anchorEl:anchorEl});
+  };
+  if(opts.type) typeCommand(text,exec);          // clicked chip → type it out, then exec(lineEl)
+  else { const el=echoCmd(text); exec(el); }     // typed by user → echo line is the anchor
+}
+function scroll(){follow(true);INPUT.focus();}
+function bindChips(scope){if(!scope.querySelectorAll)return;
+  scope.querySelectorAll('.chip').forEach(c=>{
+    if(c.dataset.bound)return;c.dataset.bound='1';
+    c.addEventListener('click',()=>{if(!busy)run(c.dataset.cmd,{type:true});});
+  });
+  scope.querySelectorAll('.proj-head').forEach(h=>{
+    if(h.dataset.bound)return;h.dataset.bound='1';
+    h.addEventListener('click',(e)=>{
+      e.stopPropagation();                         // don't let the expand click reach scroll/other handlers
+      const card=h.closest('.proj');const body=card.querySelector('.proj-body');
+      // briefly ignore the feed's bottom-trigger so growing/shrinking the card
+      // doesn't get misread as "scrolled to bottom" (real scrolling still works after)
+      feedCooldown=true;
+      if(card.classList.contains('open')){body.style.maxHeight=null;card.classList.remove('open');}
+      else{card.classList.add('open');body.style.maxHeight=body.querySelector('.proj-inner').scrollHeight+24+'px';}
+      setTimeout(()=>{ lastFeedY=window.scrollY; feedCooldown=false; },400);
+    });
+  });
+}
+
+INPUT.addEventListener('keydown',e=>{
+  if(busy){e.preventDefault();return;}
+  if(e.key==='Enter'){const v=INPUT.value;INPUT.value='';run(v);}
+  else if(e.key==='ArrowUp'){e.preventDefault();if(hi<history.length-1){hi++;INPUT.value=history[hi];caretEnd();}}
+  else if(e.key==='ArrowDown'){e.preventDefault();if(hi>0){hi--;INPUT.value=history[hi];}else{hi=-1;INPUT.value='';}caretEnd();}
+  else if(e.key==='Tab'){e.preventDefault();autocomplete();}
+  else if(e.key==='l'&&e.ctrlKey){e.preventDefault();TERM.innerHTML='';resetFeed();append(CMDS.banner(true));window.scrollTo({top:0,behavior:'smooth'});INPUT.focus();}
+});
+function caretEnd(){setTimeout(()=>INPUT.setSelectionRange(INPUT.value.length,INPUT.value.length),0);}
+function autocomplete(){
+  const v=INPUT.value.trim().toLowerCase();if(!v)return;
+  const all=[...new Set(Object.keys(CMDS).concat(HINTS))];
+  const m=all.filter(c=>c.startsWith(v));
+  if(m.length===1)INPUT.value=m[0];
+  else if(m.length>1){echoCmd(v);append(`<div class="block dim">${m.join('&nbsp;&nbsp;')}</div>`);follow(true);}
+}
+const isMobile=()=>window.matchMedia&&window.matchMedia('(max-width:640px)').matches;
+document.addEventListener('click',e=>{if(isMobile())return;if(!e.target.closest('a')&&!e.target.closest('.chip'))INPUT.focus();});
+
+/* ----- sequential feed: load whoami first, then one section each time the user
+   scrolls to the bottom (the sentinel) and nudges past it ----- */
+const FEED_ORDER=['whoami','services','projects','certifications','tools','contact','resume','help'];
+let feedBuilt=false,feedPrinting=false,feedPos=0,feedSentinel=null,feedIO=null,feedScrollHandler=null;
+
+function resetFeed(){
+  feedBuilt=false;feedPrinting=false;feedPos=0;
+  if(feedIO){feedIO.disconnect();feedIO=null;}
+  if(feedScrollHandler){window.removeEventListener('scroll',feedScrollHandler);feedScrollHandler=null;}
+  if(feedSentinel&&feedSentinel.parentNode)feedSentinel.parentNode.removeChild(feedSentinel);
+  feedSentinel=null;feedCooldown=false;
+}
+
+function buildFeed(){
+  if(feedBuilt)return;feedBuilt=true;feedPos=0;
+  feedSentinel=document.createElement('div');
+  feedSentinel.className='feed-sentinel';
+  feedSentinel.style.display='none';
+  feedSentinel.innerHTML=`<span class="a">↓</span> scroll for more <span class="a">↓</span>`;
+  TERM.appendChild(feedSentinel);
+  // print whoami first, then start watching the bottom for nudges
+  loadNextSection(()=>{ showSentinel(); watchBottom(); });
+}
+
+function showSentinel(){
+  if(!feedSentinel)return;
+  if(feedPos<FEED_ORDER.length){feedSentinel.style.display='';feedSentinel.style.opacity='1';}
+  else feedSentinel.style.display='none';
+}
+
+/* a single persistent scroll watcher; fires when at the very bottom AND moving down.
+   It loads one section, then a short cooldown prevents a single long scroll from
+   blowing through several at once — one nudge, one section. */
+let feedCooldown=false,lastFeedY=0;
+function watchBottom(){
+  lastFeedY=window.scrollY;
+  if(feedScrollHandler)window.removeEventListener('scroll',feedScrollHandler);
+  feedScrollHandler=()=>{
+    if(feedPrinting||busy||feedCooldown||feedPos>=FEED_ORDER.length)return;
+    const y=window.scrollY;const goingDown=y>=lastFeedY-2;lastFeedY=y;
+    const atBottom=(window.innerHeight+y)>=(document.body.scrollHeight-16);
+    if(atBottom&&goingDown){
+      feedCooldown=true;
+      loadNextSection(()=>{
+        showSentinel();
+        setTimeout(()=>{feedCooldown=false;lastFeedY=window.scrollY;},450); // require a fresh nudge
+      });
+    }
+  };
+  window.addEventListener('scroll',feedScrollHandler,{passive:true});
+}
+
+function loadNextSection(then){
+  if(feedPrinting||feedPos>=FEED_ORDER.length){then&&then();return;}
+  feedPrinting=true;busy=true;
+  const name=FEED_ORDER[feedPos++];
+  const slot=document.createElement('div');
+  slot.className='feed-slot';slot.dataset.name=name;
+  if(feedSentinel)TERM.insertBefore(slot,feedSentinel); else TERM.appendChild(slot);
+  const lineEl=document.createElement('div');
+  lineEl.className='line';
+  lineEl.setAttribute('data-section',name);   // mark section start so re-running scrolls here
+  lineEl.innerHTML=`${PS}<span class="cmd-echo feed-typing"></span><span class="type-caret"></span>`;
+  slot.appendChild(lineEl);
+  const span=lineEl.querySelector('.feed-typing');
+  const caret=lineEl.querySelector('.type-caret');
+  const chars=name.split('');let i=0;const speed=reduced()?0:46;
+  function tick(){
+    if(i<chars.length){span.textContent+=chars[i++];follow();setTimeout(tick,speed+Math.random()*28);}
+    else{if(caret)caret.remove();printIntoSlot(slot,CMDS[name](),then);}
+  }
+  if(speed===0){span.textContent=name;if(caret)caret.remove();printIntoSlot(slot,CMDS[name](),then);}
+  else tick();
+}
+
+function printIntoSlot(slot,html,then){
+  const tmp=document.createElement('div');tmp.innerHTML=html;
+  const block=tmp.firstElementChild||tmp;
+  const target=document.createElement('div');target.className=block.className;
+  slot.appendChild(target);
+  const kids=Array.from(block.children);let k=0;const step=reduced()?0:30;
+  function nx(){
+    if(k<kids.length){
+      const node=kids[k++];node.classList.add('pl');target.appendChild(node);bindChips(node);
+      requestAnimationFrame(()=>node.classList.add('lit'));
+      follow();
+      if(step===0)nx();else setTimeout(nx,step+(node.querySelector&&node.querySelector('.codebox')?55:0));
+    }else{
+      feedPrinting=false;busy=false;bindChips(slot);
+      showSentinel();
+      then&&then();
+    }
+  }
+  nx();
+}
+
+/* ----- boot ----- */
+const BOOT=[
+  {t:`<span class="dim">Last login: just now on ttys001</span>`,d:130},
+  {t:`<span class="prompt">tareq@aziz</span><span class="at">:</span><span class="tilde">~</span><span class="at">$</span> <span class="cmd-echo">cd portfolio &amp;&amp; ./init.sh</span>`,d:280},
+  {t:`<span class="green">[ ok ]</span> <span class="dim">loading profile...</span>`,d:200},
+  {t:`<span class="green">[ ok ]</span> <span class="dim">verifying authorization &amp; scope...</span>`,d:200},
+  {t:`<span class="green">[ ok ]</span> <span class="dim">mounting /findings (read-only)...</span>`,d:200},
+  {t:`<span class="green">[ ok ]</span> <span class="dim">session secured.</span>`,d:280},
+];
+let bi=0;
+function boot(){
+  if(bi<BOOT.length){
+    append(`<div class="line">${BOOT[bi].t}</div>`);
+    window.scrollTo({top:document.body.scrollHeight});
+    const d=BOOT[bi].d;bi++;setTimeout(boot,d);
+  }else{
+    busy=false;
+    append(CMDS.banner(false));   // first-load banner: no contact line
+    window.scrollTo({top:0,behavior:'auto'});
+    suppressFollow=true;          // keep the banner at the top while whoami auto-prints
+    buildFeed();                  // auto-run whoami, then sequential feed on scroll-to-end
+    window.scrollTo({top:0,behavior:'auto'});
+    // release follow once whoami finishes so later sections can auto-scroll normally
+    let tries=0;
+    (function waitFirst(){
+      if(!feedPrinting||tries>80){ suppressFollow=false; }
+      else { tries++; setTimeout(waitFirst,40); }
+    })();
+    INPUT.focus();
+  }
+}
+busy=true;boot();
+</script>
+</body>
+</html>
